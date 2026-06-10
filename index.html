@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shimao Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="data.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="header-logo">S</div>
+      <div class="header-info">
+        <h1>Shimao Asian Street Food</h1>
+        <span>Dashboard de indicadores operativos</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-date" id="current-date"></div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- TABS -->
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="tab-resumen">📊 Resumen</button>
+      <button class="tab" data-tab="tab-ventas">💰 Ventas</button>
+      <button class="tab" data-tab="tab-inventario">📦 Inventario</button>
+      <button class="tab" data-tab="tab-mermas">⚠️ Mermas</button>
+    </div>
+
+    <!-- TAB: RESUMEN -->
+    <div class="tab-content active" id="tab-resumen">
+
+      <!-- KPI GRID -->
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <!-- VENTAS POR PERÍODO + INVENTARIO -->
+      <div class="charts-row">
+        <div class="chart-card">
+          <h3><span>📈</span> Ventas, Ingresos y Mermas</h3>
+          <div class="chart-wrapper">
+            <canvas id="chart-ventas"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h3><span>🥟</span> Platos Más Vendidos</h3>
+          <div class="chart-wrapper">
+            <canvas id="chart-platos"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVENTARIO + MATERIA PRIMA -->
+      <div class="charts-row">
+        <div class="chart-card">
+          <h3><span>🥩</span> Inventario por Familia</h3>
+          <div class="chart-wrapper">
+            <canvas id="chart-inventario"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h3><span>🥬</span> Materia Prima Más Consumida</h3>
+          <div class="chart-wrapper">
+            <canvas id="chart-materia-prima"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- UBICACIONES -->
+      <div class="chart-card">
+        <h3><span>📍</span> Items por Ubicación</h3>
+        <div id="ubicaciones-container"></div>
+      </div>
+    </div>
+
+    <!-- TAB: VENTAS -->
+    <div class="tab-content" id="tab-ventas">
+      <div class="charts-row">
+        <div class="chart-card">
+          <h3><span>🥟</span> Platos Más Vendidos</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Plato</th>
+                  <th>Cantidad</th>
+                  <th>% del Total</th>
+                  <th>Ingresos</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-platos-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h3><span>📈</span> Ventas e Ingresos</h3>
+          <div class="chart-wrapper">
+            <canvas id="chart-ventas-tab"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: INVENTARIO -->
+    <div class="tab-content" id="tab-inventario">
+      <div class="charts-row-3">
+        <div class="chart-card">
+          <h3><span>🥩</span> Inventario por Familia</h3>
+          <div class="chart-wrapper">
+            <canvas id="chart-inventario-tab"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h3><span>🥬</span> Materia Prima Más Consumida</h3>
+          <div class="chart-wrapper">
+            <canvas id="chart-materia-tab"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h3><span>📍</span> Items por Ubicación</h3>
+          <div class="chart-wrapper">
+            <canvas id="chart-ubicaciones-tab"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: MERMAS -->
+    <div class="tab-content" id="tab-mermas">
+      <div class="charts-row">
+        <div class="chart-card">
+          <h3><span>⚠️</span> Desperdicios por Familia</h3>
+          <div class="chart-wrapper">
+            <canvas id="chart-desperdicios-tab"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h3><span>📊</span> Mermas vs Desperdicios</h3>
+          <div class="chart-wrapper">
+            <canvas id="chart-mermas-vs"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    Shimao Asian Street Food &bull; Datos actualizados: <span id="update-date"></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
